@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes Organizer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8d448d">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+            text-align: center; }
+        h1 {
+            color: #4CAF50; }
+        
+        input, textarea {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        textarea {
+            height: 80px;
+            font-family: monospace;
+            border-radius: 10px; }
+        
+        button {
+            padding: 10px 25px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #45a049; }
+
+        
+        ul { list-style: none;
+            padding: 0;
+            max-width: 400px;
+            margin: 30px auto; }
+        li {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            text-align: left;
+        }
+        li:hover { background: #ffebee; }
+        
+        .title {
+            font-weight: bold;
+            display: block;
+            color: #333; }
+        .code {
+            font-family: monospace;
+            color: #666;
+            font-size: 12px;
+            white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+
+   
+    
+    <input type="text" id="title" placeholder="Note Title">
+    <textarea id="code" placeholder="Type your notes here"></textarea>
+    <button onclick="addNote()">Add Note</button>
+
+    <ul id="noteList"></ul>
+
+    <script>
+        function addNote() {
+            const titleInput = document.getElementById('title');
+            const codeInput = document.getElementById('code');
+            const list = document.getElementById('noteList');
+
+            if (titleInput.value && codeInput.value) {
+                const li = document.createElement('li');
+                
+               
+                li.onclick = () => li.remove();
+
+                li.innerHTML = `
+                    <span class="title">${titleInput.value}</span>
+                    <div class="code">${codeInput.value}</div>
+                `;
+
+                list.appendChild(li);
+                
+                titleInput.value = '';
+                codeInput.value = '';
+            }
+        }
+    </script>
+
+</body>
+</html>
